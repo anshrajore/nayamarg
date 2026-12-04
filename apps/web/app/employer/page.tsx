@@ -123,8 +123,8 @@ export default function EmployerOverviewPage() {
             <span>/</span>
             <span className="text-emerald-400 font-semibold">Employer workspace</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Good morning, Sunil Deshmukh
+          <h1 className="text-2xl sm:text-3xl font-light text-white tracking-tight">
+            Employer <span className="font-serif-italic font-normal">Command</span> · Sunil Deshmukh
           </h1>
           <p className="text-xs sm:text-sm text-gray-400 mt-1">
             Manage your active hiring requirements, applicant dossiers, and voice progress reports.
