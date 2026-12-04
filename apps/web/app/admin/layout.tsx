@@ -30,9 +30,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="min-h-screen bg-[#06080D] text-slate-100 flex flex-col md:flex-row font-sans">
+    <div className="min-h-screen bg-[#050608] text-slate-100 flex flex-col md:flex-row font-sans">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#090C12]/95 p-5 flex flex-col justify-between shrink-0">
+      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#0A0C11]/95 p-5 flex flex-col justify-between shrink-0">
         <div>
           {/* Brand header */}
           <div className="flex items-center justify-between pb-6 border-b border-white/[0.06]">
@@ -102,7 +102,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
           <div className="text-[11px] text-gray-500 flex items-center justify-between px-1">
             <span>Kernel Concurrency: 1</span>
-            <span className="text-blue-400 font-mono">Sarvam AI PSTN</span>
+            <span className="text-blue-400 font-mono">Sarvam Voice PSTN</span>
           </div>
         </div>
       </aside>
