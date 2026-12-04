@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
 import { useRecruitment } from "@/lib/RecruitmentContext";
 import {
   AlertOctagon,
@@ -17,6 +18,21 @@ import {
 export default function AdminExceptionsPage() {
   const { exceptions, resolveException } = useRecruitment();
   const [filter, setFilter] = useState("ALL");
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".exc-reveal", {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, containerRef);
+    return () => ctx.revert();
+  }, []);
 
   const filtered = exceptions.filter((exc) => {
     if (filter === "UNRESOLVED") return !exc.resolved;
@@ -25,7 +41,7 @@ export default function AdminExceptionsPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div ref={containerRef} className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
