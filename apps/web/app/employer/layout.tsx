@@ -39,9 +39,9 @@ export default function EmployerLayout({ children }: { children: React.ReactNode
   ];
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col md:flex-row selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-[#050608] text-slate-100 flex flex-col md:flex-row selection:bg-emerald-500 selection:text-black">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#0A0D14]/90 p-5 flex flex-col justify-between shrink-0">
+      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#0A0C11]/95 p-5 flex flex-col justify-between shrink-0">
         <div>
           {/* Brand header */}
           <div className="flex items-center justify-between pb-5 border-b border-white/[0.06]">
