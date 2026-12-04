@@ -321,7 +321,7 @@ function HiringRequestDeepDiveContent() {
                 <th className="py-3.5 px-4 font-semibold">Candidate</th>
                 <th className="py-3.5 px-4 font-semibold">Trade & Experience</th>
                 <th className="py-3.5 px-4 font-semibold">Commute</th>
-                <th className="py-3.5 px-4 font-semibold">AI Match Score</th>
+                <th className="py-3.5 px-4 font-semibold">Match Score</th>
                 <th className="py-3.5 px-4 font-semibold">Applied Date</th>
                 <th className="py-3.5 px-4 font-semibold">Current Stage</th>
                 <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
@@ -405,12 +405,12 @@ function HiringRequestDeepDiveContent() {
               </button>
             </div>
 
-            {/* AI Screening Transcript & Qualification Data */}
+            {/* Voice Screening Transcript & Qualification Data */}
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>AI Voice Screening Summary</span>
+                  <span>Voice Screening Summary</span>
                 </span>
                 <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
                   {selectedCandidate.voiceScore}% Match
