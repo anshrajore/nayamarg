@@ -1,12 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Search, MapPin, Factory, ChevronRight, Play, Pause, CheckCircle2 } from "lucide-react";
+import gsap from "gsap";
+import { Search, MapPin, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function WorkerJobsPage() {
+  const { lang } = useLanguage();
   const [search, setSearch] = useState("");
   const [selectedZone, setSelectedZone] = useState("ALL");
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".job-card-item", {
+        y: 20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, listRef);
+    return () => ctx.revert();
+  }, []);
 
   const jobs = [
     {
@@ -51,14 +69,16 @@ export default function WorkerJobsPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div ref={listRef} className="space-y-6">
       <div>
         <div className="flex items-center gap-2 text-xs font-mono text-gray-400 mb-1">
           <span>Worker workspace</span>
           <span>/</span>
-          <span className="text-amber-400 font-semibold">Find jobs</span>
+          <span className="text-emerald-400 font-semibold">Find jobs</span>
         </div>
-        <h1 className="text-2xl font-black text-white tracking-tight">Verified Factory Jobs</h1>
+        <h1 className="text-2xl sm:text-3xl font-light text-white tracking-tight">
+          Verified <span className="font-serif-italic font-normal">Factory Jobs</span>
+        </h1>
         <p className="text-xs text-gray-400 mt-1">
           Explore direct manufacturing requirements across Nashik, Sinnar and Pune industrial clusters.
         </p>
@@ -96,16 +116,18 @@ export default function WorkerJobsPage() {
         {filtered.map((j) => (
           <div
             key={j.id}
-            className="p-5 rounded-2xl bg-[#0D1018] border border-white/[0.08] hover:border-amber-500/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="job-card-item p-5 rounded-2xl bg-[#0A0C11] border border-white/[0.08] hover:border-emerald-500/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div>
-              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-bold border border-amber-500/20">
+              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
                 {j.vacancies} VACANCIES
               </span>
-              <h3 className="text-base font-bold text-white mt-1">{j.titleMR}</h3>
+              <h3 className="text-base font-bold text-white mt-1.5">
+                {lang === "EN" ? j.title : j.titleMR}
+              </h3>
               <p className="text-xs text-gray-300">{j.title} · {j.employer}</p>
               <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-1">
-                <MapPin className="w-3 h-3 text-amber-400" />
+                <MapPin className="w-3 h-3 text-emerald-400" />
                 <span>{j.location}</span>
               </p>
             </div>
@@ -114,9 +136,9 @@ export default function WorkerJobsPage() {
               <span className="text-sm font-bold text-emerald-400 font-mono">{j.wage}</span>
               <Link
                 href="/worker"
-                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition-all flex items-center gap-1"
+                className="px-4 py-2 rounded-full bg-white hover:bg-gray-200 text-black text-xs font-bold transition-all flex items-center gap-1"
               >
-                <span>Apply</span>
+                <span>{lang === "MR" ? "अर्ज करा" : lang === "HI" ? "आवेदन करें" : "Apply"}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
