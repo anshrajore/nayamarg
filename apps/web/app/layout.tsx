@@ -3,11 +3,12 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { RecruitmentProvider } from "@/lib/RecruitmentContext";
 import { AuthRoleProvider } from "@/lib/AuthRoleContext";
+import { LanguageProvider } from "@/lib/LanguageContext";
 
 export const metadata: Metadata = {
   title: "nayamarg. — Connecting the Finest Talent to Real Work",
   description:
-    "Autonomous voice-first recruitment platform. Seamless hiring for employers, accessible multilingual opportunities for job seekers.",
+    "Voice-first industrial recruitment platform. Seamless hiring for employers, accessible multilingual opportunities for workers.",
 };
 
 export default function RootLayout({
@@ -27,9 +28,11 @@ export default function RootLayout({
       </head>
       <body className="bg-[#050608] text-gray-100 antialiased min-h-screen selection:bg-blue-600 selection:text-white">
         <AuthRoleProvider>
-          <RecruitmentProvider>
-            <SmoothScroll>{children}</SmoothScroll>
-          </RecruitmentProvider>
+          <LanguageProvider>
+            <RecruitmentProvider>
+              <SmoothScroll>{children}</SmoothScroll>
+            </RecruitmentProvider>
+          </LanguageProvider>
         </AuthRoleProvider>
       </body>
     </html>
