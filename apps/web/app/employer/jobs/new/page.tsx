@@ -221,8 +221,8 @@ export default function PostJobPage() {
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Title */}
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          Post a Hiring Requirement
+        <h1 className="text-2xl sm:text-3xl font-light text-white tracking-tight">
+          Post a Hiring <span className="font-serif-italic font-normal">Requirement</span>
         </h1>
         <p className="text-xs text-gray-400 mt-1">
           NayaMarg's Autonomous Orchestrator handles discovery, voice calls, qualification, and vacancy reservations.
