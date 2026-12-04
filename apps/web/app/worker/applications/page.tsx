@@ -2,58 +2,45 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  Briefcase,
-  CheckCircle2,
-  Clock,
-  MapPin,
-  CalendarCheck,
-  Building2,
-  PhoneCall,
-  Volume2,
-  ChevronRight,
-} from "lucide-react";
+import { FileText, MapPin, Calendar, Clock, CheckCircle2, ChevronRight, AlertCircle } from "lucide-react";
 
 export default function WorkerApplicationsPage() {
   const applications = [
     {
-      id: "app-901",
-      jobTitle: "CNC Machine Operator",
+      id: "app-1",
+      role: "Machine Operator (CNC / Lathe)",
       employer: "Precision Forge & Tools Ltd.",
-      location: "Satpur MIDC, Nashik (4.2 km)",
-      salary: "₹16,000 – ₹18,500 / month",
-      stage: "INTERVIEW_SCHEDULED",
-      stageLabel: "मुलाखत निश्चित (Interview Scheduled)",
-      appliedDate: "13 Nov 2026",
+      location: "Satpur MIDC, Nashik",
+      appliedDate: "Nov 12, 2026",
+      status: "Shortlisted for Interview",
       statusColor: "emerald",
-      interviewDetails: "उद्या दुपारी ०२:३० वाजता (Tomorrow 2:30 PM) · Satpur Plant Gate #2",
-      audioFeedback: "Sarvam Voice AI द्वारे पात्रता आणि अंतर तपासणी पूर्ण झाली आहे (९४% जुळणी).",
+      stage: "Interview Round 2",
+      timeline: "Nov 18, 10:30 AM",
+      wage: "₹16,000 – ₹18,500 / month",
     },
     {
-      id: "app-902",
-      jobTitle: "Quality Inspector (Auto Components)",
+      id: "app-2",
+      role: "Industrial Maintenance Electrician",
       employer: "Mahindra Heavy Engineering",
-      location: "Ambad MIDC, Nashik (6.8 km)",
-      salary: "₹18,000 – ₹21,000 / month",
-      stage: "VOICE_QUALIFICATION",
-      stageLabel: "व्हॉइस कॉल द्वारे तपासणी (Voice Call in Progress)",
-      appliedDate: "14 Nov 2026",
-      statusColor: "amber",
-      interviewDetails: null,
-      audioFeedback: "नयामार्ग एआय कडून लवकरच ऑटोमॅटिक कॉल येईल.",
+      location: "Ambad MIDC, Nashik",
+      appliedDate: "Nov 11, 2026",
+      status: "Under Review",
+      statusColor: "blue",
+      stage: "Profile Evaluation",
+      timeline: "Expected response in 24h",
+      wage: "₹18,500 – ₹22,000 / month",
     },
     {
-      id: "app-903",
-      jobTitle: "MIG / TIG Welder & Fabricator",
+      id: "app-3",
+      role: "MIG / TIG Welder & Fabricator",
       employer: "Nashik Auto Components Pvt. Ltd.",
-      location: "Ozar Industrial Area, Nashik (11 km)",
-      salary: "₹17,000 – ₹20,000 / month",
-      stage: "VOICE_PASSED",
-      stageLabel: "पात्रता पूर्ण (Voice Screen Passed)",
-      appliedDate: "09 Nov 2026",
-      statusColor: "blue",
-      interviewDetails: "Waiting for plant interview slot",
-      audioFeedback: "९४% कौशल्य व शिफ्ट उपलब्धता जुळली आहे.",
+      location: "Ozar Industrial Area, Nashik",
+      appliedDate: "Nov 09, 2026",
+      status: "Voice Screen Passed",
+      statusColor: "amber",
+      stage: "94% Match Score",
+      timeline: "Awaiting employer interview slot",
+      wage: "₹17,000 – ₹20,000 / month",
     },
   ];
 
@@ -63,21 +50,21 @@ export default function WorkerApplicationsPage() {
         <div className="flex items-center gap-2 text-xs font-mono text-gray-400 mb-1">
           <span>Worker workspace</span>
           <span>/</span>
-          <span className="text-amber-400 font-semibold">My applications (माझे अर्ज)</span>
+          <span className="text-amber-400 font-semibold">My applications</span>
         </div>
         <h1 className="text-2xl font-black text-white tracking-tight">Your Job Applications</h1>
         <p className="text-xs text-gray-400 mt-1">
-          Track real-time status of your active industrial applications, Sarvam Voice AI results, and scheduled plant interviews.
+          Track the real-time status of your active factory and industrial recruitment applications.
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {applications.map((app) => (
           <div
             key={app.id}
-            className="p-5 sm:p-6 rounded-2xl bg-[#0D1018] border border-white/[0.08] hover:border-amber-500/30 transition-all space-y-4"
+            className="p-5 rounded-2xl bg-[#0D1018] border border-white/[0.08] hover:border-amber-500/30 transition-all space-y-3"
           >
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <span
                   className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded font-bold border ${
@@ -88,57 +75,30 @@ export default function WorkerApplicationsPage() {
                       : "bg-amber-500/10 text-amber-400 border-amber-500/20"
                   }`}
                 >
-                  {app.stageLabel}
+                  {app.status}
                 </span>
-                <h3 className="text-lg font-bold text-white mt-2 flex items-center gap-2">
-                  {app.jobTitle}
-                </h3>
-                <p className="text-xs text-gray-400 flex items-center gap-1.5 mt-0.5">
-                  <Building2 className="w-3.5 h-3.5 text-gray-500" />
-                  {app.employer}
-                  <span className="text-gray-600">•</span>
-                  <MapPin className="w-3.5 h-3.5 text-gray-500" />
-                  {app.location}
-                </p>
+                <h3 className="text-lg font-bold text-white mt-1.5">{app.role}</h3>
+                <p className="text-xs text-gray-400">{app.employer} · {app.location}</p>
               </div>
 
-              <div className="text-left sm:text-right shrink-0">
-                <span className="text-sm font-bold text-emerald-400 font-mono block">
-                  {app.salary}
-                </span>
-                <span className="text-[10px] text-gray-500 font-mono">
-                  Applied: {app.appliedDate}
-                </span>
+              <div className="text-left sm:text-right">
+                <div className="text-sm font-bold text-emerald-400 font-mono">{app.wage}</div>
+                <div className="text-[11px] text-gray-500">Applied: {app.appliedDate}</div>
               </div>
             </div>
 
-            {/* Stage Stepper Banner */}
-            <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-2 text-xs">
-              <div className="flex items-center justify-between font-semibold">
-                <span className="text-amber-400 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" />
-                  {app.stageLabel}
-                </span>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">
-                  {app.stage === "INTERVIEW_SCHEDULED"
-                    ? "Step 3 of 4: Interview Ready"
-                    : app.stage === "VOICE_PASSED"
-                    ? "Step 2 of 4: Voice Passed"
-                    : "Step 1 of 4: Voice Call"}
-                </span>
+            <div className="pt-3 border-t border-white/[0.04] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-gray-300">
+                <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Next Milestone: <strong className="text-white">{app.stage}</strong> ({app.timeline})</span>
               </div>
-
-              {app.interviewDetails && (
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 flex items-center gap-2">
-                  <CalendarCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>मुलाखत वेळ (Interview): {app.interviewDetails}</span>
-                </div>
-              )}
-
-              <div className="text-[11px] text-gray-400 italic flex items-center gap-1.5 pt-1">
-                <Volume2 className="w-3.5 h-3.5 text-gray-500 shrink-0" />
-                <span>"{app.audioFeedback}"</span>
-              </div>
+              <Link
+                href="/worker"
+                className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 self-start sm:self-center"
+              >
+                <span>View Details</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         ))}
