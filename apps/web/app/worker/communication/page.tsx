@@ -31,7 +31,7 @@ export default function WorkerCommunicationPage() {
             <div>
               <h3 className="text-sm font-bold text-white">Automated Voice Screening Consent (TRAI DLT)</h3>
               <p className="text-xs text-gray-400 mt-0.5 max-w-xl">
-                Allow NayaMarg AI to contact you via telephone to confirm your interest in manufacturing jobs, verify shift timings, and coordinate interview slots.
+                Allow NayaMarg Voice Desk to contact you via telephone to confirm your interest in manufacturing jobs, verify shift timings, and coordinate interview slots.
               </p>
             </div>
           </div>
