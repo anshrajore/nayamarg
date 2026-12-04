@@ -43,7 +43,7 @@ export default function LiveCallMonitorPage() {
             Live Voice Call Telemetry
           </h1>
           <p className="text-xs text-gray-400 mt-1">
-            Real-time Sarvam AI conversational agent session over Indian PSTN gateway.
+            Real-time Sarvam Voice session over Indian PSTN gateway.
           </p>
         </div>
         <div className="flex items-center gap-2 font-mono text-xs">
@@ -118,7 +118,7 @@ export default function LiveCallMonitorPage() {
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-emerald-400" />
-                  Live Dialogue Stream (Sarvam Audio LLM)
+                  Live Dialogue Stream (Sarvam Voice Gateway)
                 </h3>
                 <p className="text-xs text-gray-400 mt-0.5">
                   Real-time intent extraction and qualification branching.
@@ -132,10 +132,10 @@ export default function LiveCallMonitorPage() {
               {/* Agent Bubble 1 */}
               <div className="flex items-start gap-3">
                 <div className="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40 flex items-center justify-center font-bold text-[10px] shrink-0">
-                  AI
+                  NM
                 </div>
                 <div className="p-3.5 rounded-2xl rounded-tl-sm bg-blue-950/20 border border-blue-500/20 text-gray-200 space-y-1 max-w-lg">
-                  <p className="font-semibold text-blue-300 text-[11px]">NayaMarg AI Assistant (Marathi):</p>
+                  <p className="font-semibold text-blue-300 text-[11px]">NayaMarg Voice Desk (Marathi):</p>
                   <p>
                     "नमस्कार विकासजी! मी नयामार्ग कडून बोलत आहे. सातपूर एमआयडीसी मधील सीएनसी मशीन ऑपरेटर पदासाठी तुम्हाला विचारत आहे. बोलण्यासाठी हा योग्य वेळ आहे का?"
                   </p>
@@ -158,10 +158,10 @@ export default function LiveCallMonitorPage() {
               {/* Agent Bubble 2 */}
               <div className="flex items-start gap-3">
                 <div className="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40 flex items-center justify-center font-bold text-[10px] shrink-0">
-                  AI
+                  NM
                 </div>
                 <div className="p-3.5 rounded-2xl rounded-tl-sm bg-blue-950/20 border border-blue-500/20 text-gray-200 space-y-1 max-w-lg">
-                  <p className="font-semibold text-blue-300 text-[11px]">NayaMarg AI Assistant:</p>
+                  <p className="font-semibold text-blue-300 text-[11px]">NayaMarg Voice Desk:</p>
                   <p>
                     "प्रिसिजन फोर्ज कंपनी आहे. मासिक वेतन १६,००० ते १८,५०० रुपये आहे, सोबत पीएफ आणि डे शिफ्ट आहे. तुम्हाला या वेतनावर काम करायला आवडेल का?"
                   </p>
