@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import {
   Building2,
@@ -14,16 +14,29 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { useLanguage } from "@/lib/LanguageContext";
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { lang } = useLanguage();
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const [role, setRole] = useState<"employer" | "admin" | "worker">("employer");
+  const initialRoleParam = searchParams.get("role");
+  const initialRole: "employer" | "admin" | "worker" =
+    initialRoleParam === "worker"
+      ? "worker"
+      : initialRoleParam === "admin" || initialRoleParam === "staff"
+      ? "admin"
+      : "employer";
+
+  const [role, setRole] = useState<"employer" | "admin" | "worker">(initialRole);
   const [phone, setPhone] = useState("9823145670");
   const [step, setStep] = useState<"phone" | "otp">("phone");
   const [otp, setOtp] = useState(["4", "8", "2", "1", "9", "0"]);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    setRole(initialRole);
+  }, [initialRole]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -66,7 +79,6 @@ export default function LoginPage() {
       <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] bg-emerald-500/[0.08] blur-[140px] pointer-events-none rounded-full" />
 
       <div className="w-full max-w-md space-y-6 relative z-10">
-        {/* Brand header */}
         <div className="login-reveal text-center space-y-2">
           <h1 className="text-3xl sm:text-4xl font-light text-white tracking-tight">
             {lang === "HI" ? "अपने पोर्टल में" : lang === "MR" ? "तुमच्या पोर्टलमध्ये" : "Sign in to your"}{" "}
@@ -83,7 +95,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Role Selector Tabs */}
         <div className="login-reveal grid grid-cols-3 gap-1.5 p-1 rounded-full bg-white/[0.03] border border-white/10 text-xs font-semibold">
           <button
             type="button"
@@ -123,7 +134,6 @@ export default function LoginPage() {
           </button>
         </div>
 
-        {/* Form Card */}
         <div className="login-reveal art-card p-6 sm:p-7 shadow-2xl space-y-5">
           {step === "phone" ? (
             <form onSubmit={handleSendOtp} className="space-y-4">
@@ -226,5 +236,13 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#050608]" />}>
+      <LoginContent />
+    </Suspense>
   );
 }
