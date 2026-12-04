@@ -237,7 +237,7 @@ export const INITIAL_CANDIDATES: Candidate[] = [
     interviewInterest: false,
     status: "CALLING",
     availableFrom: "2026-11-20",
-    callTranscript: "Live Call Active with Sarvam AI Voice Agent (hi-IN / mr-IN)...",
+    callTranscript: "Live Call Active with Sarvam Voice Gateway (hi-IN / mr-IN)...",
   },
   {
     id: "cand-105",
