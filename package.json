@@ -8,15 +8,10 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
-    "clean": "turbo run clean",
-    "sync": "bash scripts/sync.sh",
-    "ship": "bash scripts/ship.sh",
-    "autofetch": "bash scripts/autofetch.sh",
-    "db:sync": "bash scripts/db-sync.sh",
-    "test": "turbo run test",
-    "test:all": "turbo run test"
+    "clean": "turbo run clean"
   },
   "devDependencies": {
+    "next": "15.1.6",
     "turbo": "^2.3.3",
     "typescript": "^5.7.2"
   },
