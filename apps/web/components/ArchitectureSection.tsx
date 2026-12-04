@@ -17,7 +17,7 @@ export function ArchitectureSection() {
           </h2>
           <p className="text-gray-400 text-sm mt-1 max-w-2xl">
             Clean architectural separation between persistent database state, independent worker runtimes, and external
-            telecom/AI providers.
+            telecom &amp; voice providers.
           </p>
         </div>
       </div>
@@ -74,7 +74,7 @@ export function ArchitectureSection() {
                 <div className="text-gray-400">COMMIT;</div>
               </div>
               <p className="text-gray-400 text-[11px]">
-                Dispatcher reads pending events $\rightarrow$ pushes to BullMQ $\rightarrow$ workers process idempotently.
+                Dispatcher reads pending events → pushes to BullMQ → workers process idempotently.
               </p>
             </div>
           </div>
