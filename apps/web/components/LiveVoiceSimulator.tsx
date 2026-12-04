@@ -53,7 +53,7 @@ export function LiveVoiceSimulator({
     messages: [
       {
         speaker: "SARVAM_AI",
-        text: "नमस्ते! मैं नयामार्ग का AI रिक्रूटमेंट असिस्टेंट हूँ। नासिक में मशीन ऑपरेटर पद के लिए आपसे बात करनी थी। क्या यह सही समय है?",
+        text: "नमस्ते! मैं नयामार्ग रिक्रूटमेंट डेस्क से बोल रहा हूँ। नासिक में मशीन ऑपरेटर पद के लिए आपसे बात करनी थी। क्या यह सही समय है?",
         language: "hi-IN",
       },
       {
@@ -250,14 +250,14 @@ export function LiveVoiceSimulator({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-3">
             <Mic className="w-3.5 h-3.5" />
-            Sarvam AI + Unified Telephony Engine
+            Sarvam Voice + Unified Telephony Engine
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
             Live Voice Recruitment Conversation
           </h2>
           <p className="text-gray-400 text-sm mt-1 max-w-2xl">
-            Simulates the exact Sarvam AI instant outbound call flow, real-time speech translation, and
-            deterministic Zod extraction.
+            Simulates the exact Sarvam Voice outbound call flow, real-time speech translation, and
+            structured response extraction.
           </p>
         </div>
 
@@ -348,7 +348,7 @@ export function LiveVoiceSimulator({
           {/* Interactive Simulation Response Buttons */}
           <div className="pt-4 border-t border-white/5">
             <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block mb-2.5">
-              Simulate Candidate Response to Sarvam AI:
+              Simulate Candidate Response to Voice Call:
             </span>
 
             <div className="flex flex-wrap gap-2">
