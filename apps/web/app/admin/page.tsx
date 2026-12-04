@@ -92,7 +92,7 @@ export default function AdminCommandCentre() {
             </span>
           </div>
           <p className="text-xs text-gray-400 mt-1">
-            Real-time oversight of Supabase PostgreSQL database, sequential dialer queue ($c = 1$), and exception tracking.
+            Real-time oversight of Supabase PostgreSQL database, sequential dialer queue (c = 1), and exception tracking.
           </p>
         </div>
 
